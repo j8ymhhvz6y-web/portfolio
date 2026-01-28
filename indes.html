@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>钟竞笠 Jingli Zhong | Portfolio</title>
+    <style>
+        /* 全局样式重置 */
+        :root {
+            --primary-color: #1a1a1a; /* 以深色为主，呼应您作品中常用的高级黑 */
+            --accent-color: #66AD62;  /* 取自“山盒”项目的绿色作为点缀 */
+            --text-gray: #666;
+            --bg-light: #f9f9f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--primary-color);
+            background-color: #fff;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* 导航栏 */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; }
+        
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 0.9rem; font-weight: 500; color: var(--text-gray); }
+        nav a:hover { color: var(--primary-color); }
+
+        /* 首页 Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #f5f5f5 0%, #fff 100%);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+        .btn:hover { background: #333; transform: translateY(-2px); }
+
+        /* 通用板块样式 */
+        section { padding: 80px 10%; }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            text-align: left;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        /* 作品集网格 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        /* 链接包裹容器样式 */
+        .project-link {
+            display: block;
+            cursor: pointer;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%; /* 确保卡片高度统一 */
+        }
+
+        .project-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            background-color: #ddd;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-info { padding: 25px; }
+        .card-category {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .card-info h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .card-info p { font-size: 0.95rem; color: var(--text-gray); line-height: 1.5; }
+
+        /* 关于我 */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            background: var(--bg-light);
+            padding: 50px;
+            border-radius: 20px;
+        }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-skills { flex: 1; min-width: 300px; }
+        
+        .skill-tag {
+            display: inline-block;
+            background: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin: 5px 5px 5px 0;
+            font-size: 0.9rem;
+            border: 1px solid #eee;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 60px 10%;
+            text-align: center;
+        }
+        .contact-info p { margin: 10px 0; font-size: 1.1rem; }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">JINGLI.DESIGN</div>
+        <nav>
+            <ul>
+                <li><a href=" ">首页</a ></li>
+                <li><a href="#portfolio">作品</a ></li>
+                <li><a href="#about">关于</a ></li>
+                <li><a href="#contact">联系</a ></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <h1>钟竞笠 JINGLI ZHONG</h1>
+        <h2>Graphic Design Intern | 平面设计实习生</h2>
+        <a href="#portfolio" class="btn">查看作品 View Portfolio</a >
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">精选作品 Selected Works</h2>
+        <div class="portfolio-grid">
+            
+            <a href="files/p1.pdf" class="project-link" target="_blank">
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="images/p1.jpg" alt="鱼香楚简">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">Brand & Packaging</span>
+                        <h3>鱼香楚简 Yu Xiang Chu Jian</h3>
+                        <p>将千年楚文化与云梦鱼面结合。通过竹简造型包装与真空锁鲜技术，赋予荆楚美食以文化仪式感。</p >
+                    </div>
+                </div>
+            </a >
+
+            <a href="files/p2.pdf" class="project-link" target="_blank">
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="images/p2.jpg" alt="The Box 山盒">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">Brand Full Case</span>
+                        <h3>The Box 山盒</h3>
+                        <p>集成式户外品牌。"Life is a wilderness"。为年轻旅行者设计的极简视觉识别系统与户外装备。</p >
+                    </div>
+                </div>
+            </a >
+
+            <a href="files/p3.pdf" class="project-link" target="_blank">
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="images/p3.jpg" alt="微醺">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">Brand Design</span>
+                        <h3>微醺 WeiXun</h3>
+                        <p>Your Moment, Your True Self. 极简双环线条设计，打造都市人专属的物理与精神放松空间。</p >
+                    </div>
+                </div>
+            </a >
+
+            <a href="files/p4.pdf" class="project-link" target="_blank">
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="images/p4.jpg" alt="驼宝">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">IP Character</span>
+                        <h3>驼宝 Tuo Bao</h3>
+                        <p>敦煌城市IP形象。丝路信使，结合飞天元素与萌趣骆驼形象，承载文化的传播使者。</p >
+                    </div>
+                </div>
+            </a >
+
+            <a href="files/p5.pdf" class="project-link" target="_blank">
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="images/p5.jpg" alt="京贝与京妮">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">IP Character</span>
+                        <h3>京贝与京妮 Jing Bei & Jing Ni</h3>
+                        <p>展现京族青年风采的IP形象。融合传统服饰与现代设计，肩负文化传承使命。</p >
+                    </div>
+                </div>
+            </a >
+
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">关于我 About Me</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>教育背景</h3>
+                <p><strong>武汉设计工程学院</strong><br>本科 | 视觉传达设计</p >
+                <br>
+                <h3>个人简介</h3>
+                <p>擅长品牌全案搭建与IP形象塑造。我的设计理念是结合文化底蕴与商业逻辑，用视觉语言讲述品牌独特的故事。从传统的荆楚文化到现代的户外潮流，我都能精准捕捉品牌核心。</p >
+            </div>
+            <div class="about-skills">
+                <h3>专业技能</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Photoshop</span>
+                    <span class="skill-tag">Illustrator</span>
+                    <span class="skill-tag">Adobe XD</span>
+                    <span class="skill-tag">Brand Identity</span>
+                    <span class="skill-tag">Packaging Design</span>
+                    <span class="skill-tag">AIGC Auxiliary</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>联系 Contact</h2>
+        <div class="contact-info">
+            <p>Email: <a href="mailto:2362914704@qq.com">2362914704@qq.com</a ></p >
+            <p>Phone: 18377020202</p >
+        </div>
+        <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">© 2026 Jingli Zhong. All Rights Reserved.</p >
+    </footer>
+
+</body>
+</html>
